@@ -165,3 +165,125 @@ updateTime();
 </script>
 </body>
 </html>
+<style id="resolve-fidelity-patch">
+/* Resolve-inspired Color page refinement */
+.app{background:#080a0f}
+.topbar{height:36px;background:#11141a;border-color:#292d35}
+.menubar{height:27px;background:#171a20;border-color:#30343b}
+.workspace{height:43px;background:#11151b;border-top:1px solid #252b34;border-bottom:1px solid #252b34}
+.ws{min-width:66px;flex-direction:row;gap:6px;padding:4px 10px;font-size:9px;border-radius:2px}
+.ws .glyph{font-size:13px}
+.main{grid-template-columns:minmax(190px,18%) minmax(390px,1fr) minmax(250px,22%);background:#30343c;gap:1px}
+.panel{background:#171b22}
+.panel-head,.viewer-head{background:#1b2028;border-color:#303741;height:29px}
+.left .media-toolbar{background:#171b22}
+.media-card{border-radius:2px;background:#11161e}
+.thumb{height:75px}
+.center{background:#10141b}
+.viewer{flex:0 0 42%;min-height:145px;padding:9px 16px;background:#0b0e13}
+.preview{border-color:#56606e;box-shadow:0 8px 26px #000b}
+.preview-scene{background:linear-gradient(180deg,#0e132000 38%,#08080d 100%),radial-gradient(ellipse at 68% 28%,#dbb8b455,transparent 23%),linear-gradient(125deg,#2c1e39 0%,#171d2d 45%,#4a1b2b 100%)}
+.preview-scene:before{background:linear-gradient(170deg,transparent,#07080d 75%),linear-gradient(90deg,#181629,#352b43 48%,#16131f)}
+.preview-scene:after{left:44%;width:18%;background:linear-gradient(90deg,#100e19,#8c536e,#171321)}
+.preview-word{right:5%;top:9%;font-family:Inter,sans-serif;font-size:clamp(23px,3vw,40px);letter-spacing:7px;color:#edf0f5;text-shadow:0 1px 0 #fff,0 2px 2px #66707c,0 7px 12px #000}
+.preview-caption{font-size:8px;letter-spacing:2.5px}
+.transport{height:39px;background:#171b22;border-color:#303741}
+.transport .play{background:#d64c5d;color:white;box-shadow:none;border-radius:2px}
+.viewer-foot{background:#11161d}
+.timeline-wrap{height:198px;min-height:170px;background:#11161d;border-color:#353b45}
+.timeline-top{height:30px;background:#1a1f27;border-color:#303741}
+.timeline-actions button{border-radius:2px;background:#222933;border-color:#3a424e}
+.track-labels{background:#171c24}
+.track{height:34px}
+.track-label{height:34px}
+.clip{height:26px;top:3px;border-radius:2px}
+.clip.video{background:linear-gradient(#4b6685,#293d56);border-color:#637e9d}
+.clip.audio{background:linear-gradient(#326b55,#1e493b);border-color:#4b9b77}
+.clip.titleclip{background:linear-gradient(#76547e,#493252);border-color:#9973a5}
+.ruler{background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#303844 calc(10% - 1px),#303844 10%)}
+.statusbar{background:#171c24}
+.right{background:#171b22}
+.right-tabs{background:#1b2028}
+.right-tab.active{box-shadow:inset 0 -2px #d45162;color:#f08b97}
+.panel-head small,.viewer-info{color:#8b96a5}
+.iconbtn:hover{border-color:#b44c5a;color:#ff8792}
+.ws.active{color:#ff8792;background:#2b2027;border-color:#58313b;box-shadow:inset 0 -2px #dc5262}
+.color-console{flex:1;min-height:145px;display:grid;grid-template-columns:minmax(240px,1.3fr) minmax(150px,.8fr);gap:1px;background:#303640;border-top:1px solid #333a44;overflow:hidden}
+.color-console-left,.color-console-right{background:#171b22;min-width:0;padding:7px 9px;overflow:hidden}
+.console-head{height:19px;display:flex;align-items:center;justify-content:space-between;font-size:8px;letter-spacing:1.1px;font-weight:700;color:#b8c2ce}
+.console-head span:last-child{font:8px 'DM Mono';color:#768394}
+.wheels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding-top:5px}
+.wheel-unit{text-align:center;min-width:0}
+.resolve-wheel{width:min(100%,72px);aspect-ratio:1;margin:auto;border-radius:50%;position:relative;background:conic-gradient(from 0deg,#e14e58,#e4a344,#d7d74b,#65bd6e,#4bb7ae,#4e8bd3,#8466c8,#c64c91,#e14e58);box-shadow:inset 0 0 0 7px #171b22,0 0 0 1px #505b68}
+.resolve-wheel:before{content:"";position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#424b57,#171b22 70%);border:1px solid #66717e;box-shadow:inset 0 1px 4px #000}
+.resolve-wheel:after{content:"";position:absolute;width:3px;height:3px;left:50%;top:50%;border-radius:50%;background:#e8edf2;box-shadow:0 0 4px white}
+.wheel-unit b{display:block;font:8px 'DM Mono';color:#c3ccd7;margin-top:5px;font-weight:400}
+.wheel-unit small{display:block;font:7px 'DM Mono';color:#687687;margin-top:2px}
+.curve-box{height:calc(100% - 23px);min-height:105px;border:1px solid #39424e;background-color:#121820;background-image:linear-gradient(#27313d 1px,transparent 1px),linear-gradient(90deg,#27313d 1px,transparent 1px);background-size:20% 25%;position:relative;margin-top:4px}
+.curve-box svg{width:100%;height:100%}
+.scope-box{height:94px;position:relative;border:1px solid #3b4653;background:#0d1219;margin-top:5px}
+.scope-box canvas{width:100%;height:100%}
+.scope-box span{position:absolute;top:4px;left:6px;font:7px 'DM Mono';color:#8996a5;letter-spacing:1px}
+.node-strip{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:7px}
+.node{border:1px solid #4b596a;background:linear-gradient(#303a47,#202833);padding:5px 7px;border-radius:2px;font:7px 'DM Mono';color:#d1d9e3}
+.node.active{border-color:#c45b68;color:#ffb1b8}
+.node-arrow{color:#8290a0;font-size:10px}
+#trackLabels .track-label{font-size:7px}
+@media(max-width:900px){.main{grid-template-columns:180px minmax(300px,1fr)}.right{display:none}.color-console{grid-template-columns:1fr minmax(130px,.7fr)}}
+@media(max-width:620px){.main{grid-template-columns:1fr}.left{display:none}.right{display:none}.color-console{grid-template-columns:1fr}.color-console-right{display:none}.viewer{flex-basis:37%}.timeline-wrap{height:180px}.workspace{overflow-x:auto;justify-content:flex-start}}
+</style>
+<script id="resolve-fidelity-script">
+(()=>{
+ const center=document.querySelector('.center');
+ const transport=document.querySelector('.transport');
+ const consolePanel=document.createElement('section');
+ consolePanel.className='color-console';
+ consolePanel.innerHTML=`
+ <div class="color-console-left">
+  <div class="console-head"><span>PRIMARY COLOR CORRECTION</span><span>PRIMARIES · LOG</span></div>
+  <div class="wheels">
+   <div class="wheel-unit"><div class="resolve-wheel"></div><b>LIFT</b><small>SHADOWS</small></div>
+   <div class="wheel-unit"><div class="resolve-wheel"></div><b>GAMMA</b><small>MIDTONES</small></div>
+   <div class="wheel-unit"><div class="resolve-wheel"></div><b>GAIN</b><small>HIGHLIGHTS</small></div>
+   <div class="wheel-unit"><div class="resolve-wheel"></div><b>OFFSET</b><small>GLOBAL</small></div>
+  </div>
+ </div>
+ <div class="color-console-right">
+  <div class="console-head"><span>CUSTOM CURVES</span><span>Y / RGB</span></div>
+  <div class="curve-box"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 94 C35 91 53 82 75 65 S125 30 200 5" fill="none" stroke="#e1e7ef" stroke-width="1.7"/><path d="M0 95 C35 91 53 82 75 65 S125 30 200 5 L200 100 L0 100Z" fill="#9cb8d2" opacity=".08"/><circle cx="75" cy="65" r="3" fill="#fff"/><circle cx="125" cy="30" r="3" fill="#fff"/></svg></div>
+ </div>`;
+ center.insertBefore(consolePanel,transport);
+ const inspector=document.querySelector('.inspector');
+ if(inspector){
+  inspector.innerHTML=`
+   <div class="section-title">SCOPES / WAVEFORM</div>
+   <div class="scope-box"><canvas id="resolveWave"></canvas><span>RGB PARADE</span></div>
+   <div class="scope-box"><canvas id="resolveLuma"></canvas><span>LUMA WAVEFORM</span></div>
+   <div class="section-title" style="margin-top:13px">NODE EDITOR</div>
+   <div class="node-strip"><span class="node">01 · INPUT</span><span class="node-arrow">›</span><span class="node active">02 · GRADE</span><span class="node-arrow">›</span><span class="node">03 · OUT</span></div>
+   <div class="section-title" style="margin-top:16px">PRIMARY PARAMETERS</div>
+   <div class="field"><label>Temperature <output>5600</output></label><input type="range" min="2500" max="9000" value="5600"></div>
+   <div class="field"><label>Tint <output>0</output></label><input type="range" min="-100" max="100" value="0"></div>
+   <div class="field"><label>Contrast <output>1.00</output></label><input type="range" min=".5" max="2" step=".01" value="1"></div>
+   <div class="field"><label>Saturation <output>50</output></label><input type="range" min="0" max="100" value="50"></div>
+   <div class="section-title" style="margin-top:13px">OPEN FX</div>
+   <div class="toggle-row">Film Grain <button class="switch"></button></div>
+   <div class="toggle-row">Glow <button class="switch on"></button></div>
+   <div class="toggle-row">Vignette <button class="switch on"></button></div>`;
+  inspector.querySelectorAll('.field input').forEach(i=>i.addEventListener('input',()=>{i.previousElementSibling.querySelector('output').textContent=Number(i.value).toFixed(i.step==='.01'?2:0)}));
+  inspector.querySelectorAll('.switch').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ }
+ // Put Resolve-style page navigation below the timeline, like the real editing application.
+ const app=document.querySelector('.app'), pages=document.querySelector('.workspace'), timeline=document.querySelector('.timeline-wrap');
+ app.insertBefore(pages,null);
+ pages.style.order='9'; timeline.style.order='8';
+ // Ensure Color is the opening page.
+ const colorBtn=document.querySelector('.ws[data-workspace="color"]');
+ if(colorBtn) colorBtn.click();
+ function paint(id,mode){const c=document.getElementById(id);if(!c)return;const d=window.devicePixelRatio||1,r=c.getBoundingClientRect();if(!r.width||!r.height)return;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);const w=r.width,h=r.height;g.strokeStyle='#293644';g.lineWidth=.7;for(let i=1;i<5;i++){g.beginPath();g.moveTo(0,h*i/5);g.lineTo(w,h*i/5);g.stroke()}[['#ec5966',0],['#54d99a',1],['#4da9ee',2]].forEach(([col,k])=>{g.strokeStyle=col;g.globalAlpha=.78;g.beginPath();for(let x=0;x<w;x+=2){const y=mode==='parade'?h*(.25+k*.18+Math.sin(x*.045+k)*.13+(Math.random()-.5)*.17):h*(.52+Math.sin(x*.035+k)*.14+Math.sin(x*.12)*.05+(Math.random()-.5)*.09);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()});g.globalAlpha=1}
+ const draw=()=>{paint('resolveWave','parade');paint('resolveLuma','luma')};setTimeout(draw,80);window.addEventListener('resize',draw);
+ // Add cinematic red-katana silhouette detail to the viewer.
+ const scene=document.getElementById('previewScene');
+ if(scene){const sword=document.createElement('div');sword.style.cssText='position:absolute;z-index:2;width:2px;height:54%;left:29%;top:24%;transform:rotate(34deg);background:linear-gradient(90deg,#5d1729,#ff6577,#f3d9df);box-shadow:0 0 8px #f0446a,0 0 20px #a32354';scene.appendChild(sword);const aura=document.createElement('div');aura.style.cssText='position:absolute;z-index:1;width:25%;height:65%;left:35%;bottom:3%;background:radial-gradient(ellipse,#b03d7b33,transparent 68%)';scene.appendChild(aura)}
+})();
+</script>
